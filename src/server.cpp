@@ -805,7 +805,7 @@ static void process_timers(std::vector<Conn *> &fd2conn, int epfd)
 }
 
 // ─── STATE MACHINE ────────────────────────────────────────────────────────────
-// Identical to Day 7 — network layer completely unchanged
+
 
 static bool try_one_request(Conn *conn)
 {
