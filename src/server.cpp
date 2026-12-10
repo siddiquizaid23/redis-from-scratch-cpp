@@ -200,7 +200,7 @@ static void do_zrange(std::vector<std::string> &cmd, std::string &out)
     {
         start = 0;
     }
-    if (end > -total)
+    if (end >=total)
     {
         end = total - 1;
     }
@@ -233,7 +233,7 @@ struct HeapItem
 };
 static std::vector<HeapItem> g_heap;
 
-// ─── SERVER CONSTANTS & STATE ─────────────────────────────────────────────────
+// ─── SERVER CONSTANTS & STATE ────
 
 const size_t k_max_msg = 4096;
 const int32_t RES_OK = 0;
@@ -279,7 +279,7 @@ static bool entry_eq(Hnode *lhs, Hnode *rhs)
     Entry *r = container_of(rhs, Entry, node);
     return l->key == r->key;
 }
-// ─── HELPERS ──────────────────────────────────────────────────────────────────
+// ─── HELPERS ───────────
 
 static void die(const char *msg)
 {
@@ -353,7 +353,7 @@ static void idle_list_append(Conn *conn);
 static void idle_list_remove(Conn *conn);
 static void idle_list_touch(Conn *conn);
 static void delete_entry(Entry *ent);
-// ─── CONNECTION MANAGEMENT ────────────────────────────────────────────────────
+// ─── CONNECTION MANAGEMENT ─────────
 
 static Conn *conn_new(int fd)
 {
@@ -444,7 +444,7 @@ static void idle_list_touch(Conn *conn)
     idle_list_remove(conn);
     idle_list_append(conn);
 }
-// ─── COMMAND PARSING ─────────────────────────────────────────────────────────
+// ─── COMMAND PARSING ──
 
 static int32_t parse_req(
     const uint8_t *data, size_t len,
@@ -804,7 +804,7 @@ static void process_timers(std::vector<Conn *> &fd2conn, int epfd)
     }
 }
 
-// ─── STATE MACHINE ────────────────────────────────────────────────────────────
+// ─── STATE MACHINE ──
 
 
 static bool try_one_request(Conn *conn)
@@ -868,7 +868,8 @@ static void state_req(Conn *conn)
 
         ssize_t rv = read(conn->fd, &conn->rbuf[conn->rbuf_size], cap);
         if (rv < 0)
-        {
+        {    
+
             if (errno == EAGAIN)
             {
                 break;
@@ -944,7 +945,7 @@ static void connection_io(Conn *conn)
         assert(0);
     }
 }
-// ─── MAIN ────────────────────────────────────────────────────────────────────
+// ─── MAIN ───
 
 int main()
 {
